@@ -1,1 +1,6 @@
-# concurrent-maze-solver
+This was a group projected completed for my Programming Languages course at Holy Cross in Spring 2025 with Professor King.
+
+This was a group project. I focused on overall logic of the program, and the implementation of DFS, BFS, and the user interface. 
+
+This project is a creative, interactive Maze Race Viewer built using the Go programming language and the Ebiten game development library. The application displays two randomly generated mazes side by side, allowing users to compare pathfinding algorithms like BFS and DFS. Through a graphical interface, users can generate new mazes, restart the current configuration, or initiate a race between solvers. The results are displayed in real time, providing immediate visual feedback. Interactive elements such as buttons, dropdowns, and instruction panels were implemented to enhance usability and experience.
+This program highlights several key features of the Go language. The most significant is concurrency, which made it simple to simulate two solvers running independently without freezing or interrupting the main render loop. Go’s strict typing and modular design helped maintain a clean codebase and facilitated debugging across different files, such as separating UI logic from maze generation and simulation. Additionally, Go's lightweight syntax and fast compilation times made it efficient to test and iterate UI features.
