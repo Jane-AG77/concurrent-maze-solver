@@ -1,0 +1,82 @@
+Snowman - Directions.txt
+
+Full Setup Instructions (Windows)
+
+1. Install Go
+   For Windows:
+   a. Visit: https://golang.org/dl/
+   b. Click on the Windows installer for your system (under "Featured Downloads")
+   c. Run the installer and follow the prompts
+   d. After installation, open Command Prompt or PowerShell and verify installation with: go version
+
+For MacOS:
+   a. Visit: https://golang.org/dl/
+   b. Click on the MacOS installer (.pkg) for your system (under "Featured Downloads")
+   c. Run the .pkg installer and follow the prompts
+   d. After installation, open Terminal and verify installation with: go version
+
+2. Choose a Location to Store Your Go Projects
+
+   a. It’s recommended to store Go projects in your user directory under a folder named "go"  
+      Example path: C:\Users\YourName\go
+
+   b. Inside that folder, create a subfolder for the Snowman game:
+      C:\Users\YourName\go\snowman
+
+3. Set Up the Snowman Project
+
+   a. Open PowerShell or Command Prompt  
+   b. Navigate to your Go workspace:
+      cd C:\Users\YourName\go
+
+   c. Create and enter the snowman directory:
+      mkdir snowman  
+      cd snowman
+
+   d. Initialize a Go module (only needed if you haven't already):
+      go mod init snowman
+
+4. Add Project Files
+
+   Place your files in the following structure:
+
+   snowman/
+   ├── main.go                ← Entry point of the Snowman game  
+   ├── go.mod                 ← Created by go mod init or already included  
+   ├── go.sum                 ← Created automatically after running go commands  
+   ├── dictionary.txt         ← Word list used in the game  
+   ├── game/
+   │   └── (Go files here)    ← Game logic, rendering, helpers, etc.  
+   └── Directions.txt         ← This instructions file
+
+5. Install Required Dependencies
+
+   Run: 
+   
+    go get github.com/hajimehoshi/ebiten/v2  
+    go get golang.org/x/image/font
+
+
+6. Tidy Your Module
+
+   After your Go files and imports are in place, run:
+
+   go mod tidy
+
+   This will clean up and finalize your `go.mod` and `go.sum` files.
+
+7. Run the Game
+
+   a. Make sure you're still in the snowman folder:
+      cd C:\Users\YourName\go\snowman
+
+   b. Launch the game using:
+      go run main.go
+
+   A terminal-based Snowman game (similar to Hangman) should launch and begin prompting for input.
+
+Troubleshooting Tips
+
+- If you see "go.mod file not found", ensure you ran `go mod init snowman` and are inside the correct folder.
+- If external dependencies fail to load, check for any missing `import` statements and re-run `go mod tidy`.
+- Make sure `dictionary.txt` is in the correct folder and being properly loaded in your code.

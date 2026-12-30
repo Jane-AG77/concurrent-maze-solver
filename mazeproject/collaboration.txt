@@ -1,0 +1,31 @@
+// collaboration.txt
+
+// Report
+This project is an interactive Maze Race Solver built in the Go programming language using the Ebiten graphics library. The program presents two side-by-side mazes and allows users to compare three algorithms—Depth-First Search (DFS), Breadth-First Search (BFS), and Random traversal—by racing them visually through a randomly generated maze. Interactive buttons and dropdowns let the user generate a new maze, replay the same maze, or select new solvers. The winner is displayed after each race.
+
+The program makes extensive use of Go’s concurrency model through goroutines, allowing both solvers to run simultaneously without interrupting UI rendering. This concurrency—backed by channels for result reporting—was a crucial feature of Go that simplified parallelism. The project is structured across multiple packages, separating maze logic (maze.go), UI rendering (main.go), and data containers (box.go), highlighting Go’s modular design and its ease of working across files with type-safe interfaces.
+
+The maze generation and solvers (DFS, BFS, and Random) are built from scratch, visualized step-by-step using Ebiten’s 2D rendering capabilities. Maze cells (Boxes) are color-coded, and paths are animated with deliberate delay to show progress. The use of Ebiten's frame-based rendering loop fits naturally with Go's architecture. Each frame handles user input, button hover detection, and draws updated solver states, ensuring real-time responsiveness.
+
+Challenges included building a custom UI (e.g., dropdowns, hoverable buttons) from scratch, due to the lack of high-level GUI libraries in Go. Also, managing pixel-perfect rendering and mouse input handling manually required care and testing. Another challenge was safely copying maze states when replaying, which was addressed using custom SetAgain and Reset functions in the Maze struct to preserve path integrity.
+
+Despite these challenges, Go’s readability, fast compile time, and Ebiten’s lightweight but powerful toolkit made this project an effective demonstration of language and algorithmic visualization.
+
+//Annotated Bibliography
+
+1. Ebiten: A Dead Simple 2D Game Library for Go. Ebiten, 2025, https://ebiten.org/documents.
+
+    This resource was crucial in understanding how to create a frame loop, render images and text, and handle input detection, particularly for developing buttons, maze grid rendering, and animation in the maze viewer.
+
+2. "Go by Example." Go by Example, Go by Example, https://gobyexample.com. Accessed 16 Apr. 2025.
+
+    This website provided key insights into goroutines and channels, which were essential for structuring concurrent solver execution and managing the communication between the solvers and the main UI thread.
+
+3. Martinelli, Lukas. Github.Com, 8 Dec. 2016, github.com/openmaptiles/fonts/blob/master/roboto/Roboto-Regular.ttf. 
+    
+    This file was copied from github so that we could use text.draw() to make our text on buttons, instructions, and titles/dropdowns show up in a large enough font for the game viewer to easily see the game.
+    
+4. "The Go Programming Language Specification." The Go Programming Language, Go Authors, https://golang.org/ref/spec. Accessed 16 Apr. 2025.
+
+    This specification helped clarify concepts like struct field access, method receivers, and type copying, which were necessary for cloning mazes and resetting visited cells correctly between solver races, ensuring the maze state was not corrupted.
+
